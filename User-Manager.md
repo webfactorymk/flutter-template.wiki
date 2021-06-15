@@ -2,7 +2,7 @@ The app is configured with a UserManager that handles a single logged-in user fr
 
 ### User model
 
-Feel free to change the user model to match your app. Currently, we use the UserCredentials wrapper:
+Feel free to change the user model to match your app. Currently, we use a UserCredentials wrapper:
 
 `UserCredentials`
 - `User` - holds user info
