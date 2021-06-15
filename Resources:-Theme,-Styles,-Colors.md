@@ -1,4 +1,4 @@
-## Colors
+# Colors
 
 Path: `resources/colors`
 
@@ -9,14 +9,14 @@ Example:
 <img src="https://github.com/webfactorymk/flutter-template/blob/main/diagrams/color_palette.png" alt="Color palette example" width="600">
 
 
-## Styles	
+# Styles	
 
 Path: `resources/styles`
 
 Keep your reusable app styles here. See `text_styles.dart` for some example TextStyles.
 
 
-## Theme
+# Theme
 
 Path: `resources/theme`
 
