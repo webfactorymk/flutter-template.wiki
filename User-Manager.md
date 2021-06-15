@@ -12,9 +12,26 @@ Feel free to change the user model to match your app. Currently, we use the User
 
 - Stores the logged-in user on the device
 - Notifies listeners of user changes
-- Provides login/logout/update/refresh/deactivate actions
+- Provides user actions:
+  - login
+  - logout
+  - update
+  - refresh
+  - deactivate
 
-_Feel free to add your custom user actions in UserManager_
+### Using the UserManager 
+
+The user manager is a singleton component. To obtain the instance use the service locator: `serviceLocator.get<UserManager>()`.
+
+Prefer to call execute all user actions through the UserManager so the user state can be maintained from a single centralized place, instead of contacting the API service directly.
+
+An exception to this rule is when you end up having a circular dependency w/ UserManager. An example is the token refresh component that is part of the API service that UserManager depends on. To avoid this we provide the user storage separately: `serviceLocator.get<Storage<UserCredentials>>()`. This will notify the user manager of any changes you make.
+
+#### Tips
+
+_You can add your custom user actions in UserManager_
+
+_You can provide your own `Storage` implementation for storing the user. See `SharedPrefsStorage` and `SecureStorage`; just mind to wrap them in `ObservedStorage` so the user manager can receive updates if modified externally._
 
 ### User state UI automation
 
