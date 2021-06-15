@@ -23,7 +23,7 @@ Feel free to change the user model to match your app. Currently, we use a UserCr
 
 The user manager is a singleton component. To obtain the instance use the service locator: `serviceLocator.get<UserManager>()`.
 
-Prefer to execute all user actions through the UserManager so the user state can be maintained from a single centralized place, instead of contacting the API service directly.
+Prefer to execute all user actions through the UserManager so the user state can be maintained from a single centralized place. Avoid contacting the API service directly or modifying the user state outside UserManager.
 
 An exception to this rule is when you end up having a circular dependency w/ UserManager. An example is the token refresh component that is part of the API service that UserManager depends on. To avoid this we provide the user storage separately: `serviceLocator.get<Storage<UserCredentials>>()`. This will notify the user manager of any changes you make.
 
