@@ -1,13 +1,17 @@
-Here we will load/configure everything that is necessary to be done before we load the app.
+Path: `config/pre_app_config.dart` 
 
-- We make sure that widgets binding is initialized
-- Initialize BlocEventsLogger 
-- Configure Firebase
-- Initialize loggers:
-    - Console logger
-    - File logger
-    - And Firebase logger if needed
-- Initialize UserManager and all UserEventHook hooks
-- Initialize PreferencesHelper which will check for any stored preferences like preferred theme and language
+The pre-app configuration is called before running the flutter app. It contains actions that provide state that needs to be awaited before the app runs. When adding your own actions here make sure that they are not time-consuming because that will increase the app load time resulting in bad UX.
 
-The important thing to remember is that in this file you should only add the most needed configurations that are essential, because if you add anything else that can be executed after loading the app you will just increase the app loading time.
+For less important actions that don't need to be awaited see `config/post_app_config.dart` 
+
+The current pre-app config executes the following actions:
+
+- Initializes widgets binding
+- Configures Firebase
+- Initializes loggers:
+  - Console logger (except in production)
+  - File logger (except in production)
+  - Firebase logger
+- Sets up the service locator
+- Initializes UserManager
+- Initializes PreferencesHelper which holds your settings state
