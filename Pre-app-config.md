@@ -9,8 +9,8 @@ The current pre-app config executes the following actions:
 - Initializes widgets binding
 - Configures Firebase
 - Initializes loggers:
-  - Console logger (except in production)
-  - File logger (except in production)
+  - Console logger _(except in production)_
+  - File logger _(except in production)_
   - Firebase logger
 - Sets up the service locator
 - Initializes UserManager
