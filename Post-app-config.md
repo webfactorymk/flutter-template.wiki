@@ -1,0 +1,3 @@
+Here you can add anything that is alright to be executed after the app.dart build method, because we do not want to make the initial configuration of our app longer.
+- For example here we check if the flavor is not production then test call is made through the PlatformComm to make sure everything is working properly.
+- In the current implementation we call this method only if the flavor is not production.
