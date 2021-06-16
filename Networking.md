@@ -1,4 +1,3 @@
-Networking w/ chopper
 In this project we use http client generator for Dart - [chopper](https://pub.dev/packages/chopper)
 
 # Setup
