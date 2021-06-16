@@ -1,5 +1,4 @@
-`App` is stateful widget which is the entry point of the application.
-Before calling the build method pre app configuration is executed, also after the build method post app configuration will be executed. For more information about pre and post app configurations please check:  
+`App` is stateful widget which configures the MaterialApp. Before calling the build method pre app configuration is executed, also after the build method post app configuration will be executed. For more information about pre and post app configurations please check:  
 
 ### initState
 - Activates AppLifecycleObserver
@@ -7,12 +6,13 @@ Before calling the build method pre app configuration is executed, also after th
 - Initializes LocalizationNotifier
 
 ### didChangeDependencies
+When `build` method finishes:
 - Calls post app configuration _(except in production)_
 - Adds ‘debugOverlay’ _(except in production)_
 
 ### build
 - Sets preferred orientations
-- Return multi provider with the folowing providers:
+- Return multi provider with the following providers:
     - ThemeChangeNotifier
     - LocalizationNotifier
     - AppRouterDelegate
