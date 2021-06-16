@@ -5,7 +5,7 @@ More info on how platform communication is executed in Flutter can be found at t
 
 Also, if you need a specific feature that needs to communicate with platform-specific native code consider writing a flutter plugin. Here's a [blog post](https://medium.com/flutter/writing-a-good-flutter-plugin-1a561b986c9c) on writing a good flutter plugin.
 
-# The PlatfromComm class
+## The PlatfromComm class
 
 The `PlatformComm` class is a helper for executing platform-specific methods which adds typed parameters and typed response. It's a wrapper around `MethodChannel` and provides `invokeMethod` and `listenMethod` helper functions.
 
@@ -13,7 +13,7 @@ The `PlatformComm` class is already configured on the flutter, Android, and iOS 
 
 Alternatively, you can use [Pigeon](https://pub.dev/packages/pigeon) for this, but we opted to write our own helper.
 
-# Example Usage
+## Example Usage
 
 The following code sends a `String` message to the native side and receives the same echo message back. 
 
