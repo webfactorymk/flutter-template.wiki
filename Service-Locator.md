@@ -2,7 +2,7 @@ To manage dependencies this project uses a service locator by a 3rd party librar
 
 # Setup
 
-The service locator is initialized in [`pre_app_config`] and has 2 configured scopes.
+The service locator is initialized in [`pre_app_config`] and has 2 configured scopes - Global and User scope.
 
 ## Global scope
 
