@@ -1,0 +1,41 @@
+`App` is stateful widget which is the entry point of the application.
+Before calling the build method pre app configuration is executed, also after the build method post app configuration will be executed. For more information about pre and post app configurations please check:  
+
+### initState
+- Activates AppLifecycleObserver
+- Initializes AppRouterDelegate
+- Initializes LocalizationNotifier
+
+### didChangeDependencies
+- Calls post app configuration _(except in production)_
+- Adds ‘debugOverlay’ _(except in production)_
+
+### build
+- Sets preferred orientations
+- Return multi provider with the folowing providers:
+    - ThemeChangeNotifier
+    - LocalizationNotifier
+    - AppRouterDelegate
+	
+Consumer2 will be the child of the MultiProvider and provides observers for:
+- LocalizationNotifier: `localeObject` which provides locale changes on the fly
+- ThemeChangeNotifier: `themeObject` which provides theme changes on the fly
+
+MaterialApp is returned from Consumer2 with the following configuration:
+- theme: `themeLight()`
+- darkTheme: `themeDark()`
+- themeMode: `themeObject.getThemeMode`
+- localizationDelegates:
+    - AppLocalizations delegate
+    - GlobalMaterialLocalizations delegate
+    - GlobalWidgetsLocalizations delegate
+    - GlobalCupertinoLocalizations delegate
+- locale: `localeObject.locale`
+- supportedLocales: [`EN`, `MK`]
+- home: Router instance with:
+    - routerDelegate: `_appRouterDelegate`
+    - backButtonDispatcher: RootBackButtonDispatcher instance
+ 
+
+### dispose
+- Deactivates AppLifecycleObserver
