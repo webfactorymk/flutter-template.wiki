@@ -50,4 +50,6 @@ In the process the object is:
   - on the native side, serialized to JSON and sent back as a result to the calling flutter side
 - on the flutter side, deserialized to Object and returned as a result to the caller
 
+***
+
 For method definitions see `platform_comm/AppPlatformMethods.dart`
