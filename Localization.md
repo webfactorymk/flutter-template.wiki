@@ -23,7 +23,7 @@ Current locales:
 - app_en.arb - English language (default)
 - app_mk.arb - Macedonian language
 	
-To generate all the localizations just run your app or run in terminal `flutter pub run build_runner build --delete-conflicting-outputs`.
+To generate all the localizations just run your app or run `flutter pub get`.
 
 All generated localizations are in:
 `output-localization-file: app_localizations.dart`
