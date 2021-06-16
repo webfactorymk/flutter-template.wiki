@@ -25,10 +25,29 @@ serviceLocator
     .then((backEcho) => Log.d("Test message 'echo' - '$backEcho'"));
 ```
 
+The echo message calls the `invokeMethod` function in `PlatformComm`:
+
+```
+Future<String> echoMessage(String echoMessage) =>
+    this.invokeMethod(method: platformTestMethod, param: echoMessage);
+```
+
 For more complicated parameter types see `echoObject` which takes a typed Object as a parameter and echoes it back. 
+
+```
+Future<TaskGroup> echoObject(TaskGroup echoObject) =>
+    this.invokeMethod<TaskGroup, TaskGroup>(
+      method: platformTestMethod2,
+      param: echoObject,
+      serializeParam: (object) => jsonEncode(object.toJson()),
+      deserializeResult: (data) => TaskGroup.fromJson(jsonDecode(data)),
+    );
+```
 
 In the process the object is:
 - on the flutter side, serialized to JSON and sent to the native side
   - on the native side, deserialized to Object and being read
   - on the native side, serialized to JSON and sent back as a result to the calling flutter side
 - on the flutter side, deserialized to Object and returned as a result to the caller
+
+For method definition see `platform_comm/AppPlatformMethods.dart`
