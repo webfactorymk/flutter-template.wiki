@@ -31,7 +31,7 @@ MaterialApp is returned from Consumer2 with the following configuration:
     - GlobalWidgetsLocalizations delegate
     - GlobalCupertinoLocalizations delegate
 - locale: `localeObject.locale`
-- supportedLocales: [`EN`, `MK`]
+- supportedLocales: `EN` and `MK`
 - home: Router instance with:
     - routerDelegate: `_appRouterDelegate`
     - backButtonDispatcher: RootBackButtonDispatcher instance
