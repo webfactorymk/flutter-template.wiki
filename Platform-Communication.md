@@ -7,7 +7,12 @@ Also, if you need a specific feature that needs to communicate with platform-spe
 
 ## The PlatfromComm class
 
-The `PlatformComm` class is a helper for executing platform-specific methods which adds typed parameters and typed response. It's a wrapper around `MethodChannel` and provides `invokeMethod` and `listenMethod` helper functions.
+The `PlatformComm` class is a helper for executing platform-specific methods which adds typed arguments and typed response. It's a wrapper around `MethodChannel` and provides `invokeMethod` and `listenMethod` helper functions. 
+
+For invoking methods a converter is required if the arguments are not serialized automatically by [`MethodChannel#invokeMethod`](https://api.flutter.dev/flutter/services/MethodChannel/invokeMethod.html). 
+
+For listening to calls from the native side you need to register a method listener that will parse the incoming method arguments. A current shortcoming is that you can only register one listener per platform method without overriding the previous one. To overcome this you need to wrap your method listener and allow multiple subscriptions or open a pull request to add this functionality to PlatformComm.
+Internally, for listening to methods, the PlatformComm uses a converter map with [closures](https://en.wikipedia.org/wiki/Closure_(computer_programming)) to parse the params of an incoming method. 
 
 The `PlatformComm` class is already configured on the flutter, Android, and iOS side, and is ready to be used. See `platform_comm/AppPlatformMethods` for preset platform methods used for testing. 
 
